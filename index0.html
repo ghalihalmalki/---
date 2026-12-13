@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستقبل الحرف العربي الرقمي — قريبًا</title>
+  <!-- خطوط عربية عصرية وكلاسيكية أنيقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. المتغيرات اللونية والهوية الليلية الخزامية الفاخرة
+       ========================================================================== */
+    :root {
+      --bg-void: #07050f;
+      --bg-nebula: #130b26;
+      --bg-deep: #0a0616;
+
+      --lavender-bright: #d6bcfa;
+      --lavender-glow: #b794f4;
+      --lavender-core: #9f7aea;
+      --lavender-dim: rgba(159, 122, 234, 0.22);
+
+      --silver-light: #f3effb;
+      --silver-muted: #b8b0cc;
+      --silver-faint: #786f91;
+
+      --glass-bg: rgba(19, 11, 38, 0.56);
+      --glass-border: rgba(214, 188, 250, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.08);
+
+      --font-sans: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      --font-glyph: 'Amiri', 'Traditional Arabic', Georgia, serif;
+    }
+
+    /* ==========================================================================
+       2. التهيئة العامة والخلفية السينمائية
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-void);
+      color: var(--silver-light);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(159, 122, 234, 0.18) 0%, rgba(19, 11, 38, 0.45) 38%, transparent 70%),
+        radial-gradient(circle at 82% 78%, rgba(183, 148, 244, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(128, 90, 213, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-nebula) 52%, var(--bg-deep) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* شبكة ضوئية متناهية الدقة في العمق */
+    .cosmos-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to left, rgba(214, 188, 250, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(214, 188, 250, 0.032) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.9) 15%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.9) 15%, transparent 78%);
+    }
+
+    /* هالة ضوئية خلفية نابضة */
+    .ambient-aura {
+      position: fixed;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 95vw);
+      height: min(760px, 95vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(159, 122, 234, 0.16) 0%, rgba(183, 148, 244, 0.04) 48%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      z-index: 0;
+      animation: auraBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes auraBreath {
+      0%, 100% { transform: translateX(-50%) scale(0.96); opacity: 0.78; }
+      50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       3. الشريط العلوي البسيط (Minimal Keynote Header)
+       ========================================================================== */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeDown 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--silver-muted);
+    }
+
+    .brand-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lavender-bright);
+      box-shadow: 0 0 12px var(--lavender-glow), 0 0 24px var(--lavender-core);
+      animation: dotPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* منتقي الحروف الهادئ في الأعلى */
+    .glyph-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(214, 188, 250, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glyph-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: var(--font-glyph);
+      font-size: 1.1rem;
+      color: var(--silver-faint);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glyph-btn:hover {
+      color: var(--silver-light);
+      background: rgba(214, 188, 250, 0.08);
+    }
+
+    .glyph-btn.active {
+      color: #ffffff;
+      background: rgba(159, 122, 234, 0.25);
+      border-color: rgba(214, 188, 250, 0.42);
+      box-shadow: 0 0 16px rgba(183, 148, 244, 0.32);
+    }
+
+    /* ==========================================================================
+       4. المسرح الرئيسي للإعلان (Hero & 3D Morphing Canvas)
+       ========================================================================== */
+    .teaser-stage {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* حاوية المشهد ثلاثي الأبعاد للحرف والجزيئات */
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      height: clamp(270px, 40vh, 380px);
+      margin: 0 auto 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      opacity: 0;
+      animation: fadeScale 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    /* حلقات مدارية خزامية فائقة النعومة خلف المجسم */
+    .orbital-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 188, 250, 0.11);
+      pointer-events: none;
+      transform: rotateX(68deg);
+    }
+
+    .orbital-ring.outer {
+      width: 82%;
+      height: 82%;
+      border-style: dashed;
+      border-color: rgba(183, 148, 244, 0.16);
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .orbital-ring.inner {
+      width: 58%;
+      height: 58%;
+      border-color: rgba(214, 188, 250, 0.22);
+      box-shadow: 0 0 30px rgba(159, 122, 234, 0.12);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotateX(68deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+
+    #teaserCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* العنوان الرئيسي والعبارة التشويقية بظهور سينمائي متدرج */
+    .hero-copy {
+      max-width: 780px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .main-title {
+      font-size: clamp(2.15rem, 5.2vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 12%, #e9d8fd 48%, #b794f4 82%, #f3effb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(159, 122, 234, 0.28));
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    .teaser-tagline {
+      font-size: clamp(1.1rem, 2.3vw, 1.48rem);
+      font-weight: 300;
+      color: var(--lavender-bright);
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+    }
+
+    /* ==========================================================================
+       5. بطاقة الإعلان الرئيسية الزجاجية ومؤشر الإطلاق
+       ========================================================================== */
+    .launch-card {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 2rem 2.25rem;
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(28, 17, 54, 0.62) 0%, rgba(12, 7, 26, 0.78) 100%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 28px 70px -18px rgba(0, 0, 0, 0.75),
+        0 0 40px -10px rgba(159, 122, 234, 0.18),
+        inset 0 1px 0 var(--glass-highlight);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+    }
+
+    /* انعكاس علوي زجاجي رفيع */
+    .launch-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(214, 188, 250, 0.55), transparent);
+    }
+
+    /* مؤشر الإطلاق البصري المتحرك */
+    .launch-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(159, 122, 234, 0.1);
+      border: 1px solid rgba(214, 188, 250, 0.18);
+      margin-bottom: 1.2rem;
+    }
+
+    .radar-beacon {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .radar-beacon::before,
+    .radar-beacon::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .radar-beacon::before {
+      width: 6px;
+      height: 6px;
+      background: var(--lavender-bright);
+      box-shadow: 0 0 10px var(--lavender-glow);
+    }
+
+    .radar-beacon::after {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--lavender-glow);
+      animation: radarWave 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes radarWave {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .indicator-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--lavender-bright);
+      letter-spacing: 0.03em;
+    }
+
+    .launch-statement {
+      font-size: clamp(1.18rem, 2.4vw, 1.45rem);
+      font-weight: 500;
+      color: var(--silver-light);
+      margin-bottom: 1.35rem;
+      line-height: 1.65;
+    }
+
+    /* شريط النبض الضوئي المستمر */
+    .pulse-track {
+      width: 100%;
+      max-width: 300px;
+      height: 3px;
+      margin: 0 auto 1.75rem;
+      border-radius: 999px;
+      background: rgba(214, 188, 250, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pulse-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--lavender-glow), var(--lavender-bright), transparent);
+      box-shadow: 0 0 14px var(--lavender-glow);
+      animation: beamSweep 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    @keyframes beamSweep {
+      0% { right: -45%; }
+      50% { right: 52%; }
+      100% { right: 105%; }
+    }
+
+    /* أزرار التفاعل */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn-anticipate {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 2.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 188, 250, 0.45);
+      background: linear-gradient(135deg, rgba(159, 122, 234, 0.34) 0%, rgba(128, 90, 213, 0.52) 100%);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        0 10px 30px -6px rgba(159, 122, 234, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-anticipate:hover {
+      transform: translateY(-2px);
+      border-color: var(--lavender-bright);
+      background: linear-gradient(135deg, rgba(183, 148, 244, 0.48) 0%, rgba(159, 122, 234, 0.68) 100%);
+      box-shadow:
+        0 16px 38px -6px rgba(183, 148, 244, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-anticipate:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-replay {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 188, 250, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--silver-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-replay:hover {
+      color: #ffffff;
+      border-color: rgba(214, 188, 250, 0.35);
+      background: rgba(214, 188, 250, 0.08);
+    }
+
+    /* رسالة التأكيد الراقية داخل البطاقة */
+    .confirmation-banner {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(214, 188, 250, 0.12);
+      font-size: 0.94rem;
+      color: var(--lavender-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(6px);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .confirmation-banner.visible {
+      opacity: 1;
+      max-height: 80px;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. التذييل البسيط الراقي (Minimal Footer)
+       ========================================================================== */
+    .minimal-footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 1.5rem 1.5rem 2rem;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    }
+
+    .footer-line {
+      width: 90px;
+      height: 1px;
+      margin: 0 auto 0.9rem;
+      background: linear-gradient(90deg, transparent, rgba(214, 188, 250, 0.35), transparent);
+    }
+
+    .author-name {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--silver-faint);
+      letter-spacing: 0.04em;
+      transition: color 0.3s ease;
+    }
+
+    .author-name:hover {
+      color: var(--lavender-bright);
+    }
+
+    /* ==========================================================================
+       7. حركات الظهور التتابعية (Keyframes) والتجاوب
+       ========================================================================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: 1.15rem 1.25rem 0.25rem;
+      }
+
+      .brand-mark span {
+        font-size: 0.78rem;
+      }
+
+      .canvas-wrapper {
+        height: 250px;
+      }
+
+      .launch-card {
+        padding: 1.6rem 1.35rem;
+        border-radius: 22px;
+      }
+
+      .card-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-anticipate,
+      .btn-replay {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- طبقات الإضاءة والفضاء الخلفي -->
+  <div class="cosmos-grid" aria-hidden="true"></div>
+  <div class="ambient-aura" aria-hidden="true"></div>
+
+  <!-- شريط علوي هادئ -->
+  <header class="top-bar">
+    <div class="brand-mark">
+      <span class="brand-pulse-dot" aria-hidden="true"></span>
+      <span>إطلاق مرتقب</span>
+    </div>
+
+    <!-- منتقي حروف عربية للتبديل التفاعلي الهادئ -->
+    <div class="glyph-selector" role="group" aria-label="تبديل الحرف المعروض">
+      <button type="button" class="glyph-btn active" data-glyph="ض" aria-label="حرف الضاد">ض</button>
+      <button type="button" class="glyph-btn" data-glyph="ق" aria-label="حرف القاف">ق</button>
+      <button type="button" class="glyph-btn" data-glyph="ن" aria-label="حرف النون">ن</button>
+      <button type="button" class="glyph-btn" data-glyph="ع" aria-label="حرف العين">ع</button>
+    </div>
+  </header>
+
+  <!-- المشهد الافتتاحي والعنصر الإعلاني -->
+  <main class="teaser-stage">
+    <!-- مجسم الحرف ثلاثي الأبعاد وتحوله إلى وحدات رقمية -->
+    <div class="canvas-wrapper" id="canvasWrapper" title="اضغط أو حرّك المؤشر للتفاعل مع الحرف">
+      <div class="orbital-ring outer" aria-hidden="true"></div>
+      <div class="orbital-ring inner" aria-hidden="true"></div>
+      <canvas id="teaserCanvas" aria-label="مجسم ثلاثي الأبعاد لحرف عربي محاط بجزيئات رقمية"></canvas>
+    </div>
+
+    <!-- العنوان الرئيسي والعبارة التشويقية -->
+    <div class="hero-copy">
+      <h1 class="main-title">مستقبل الحرف العربي الرقمي</h1>
+      <p class="teaser-tagline">«حين يلتقي الحرف العربي بالمستقبل الرقمي… تبدأ حكاية جديدة.»</p>
+    </div>
+
+    <!-- بطاقة الإعلان الرئيسية -->
+    <section class="launch-card" aria-label="إعلان الإطلاق">
+      <div class="launch-indicator">
+        <span class="radar-beacon" aria-hidden="true"></span>
+        <span class="indicator-label">قيد الإطلاق</span>
+      </div>
+
+      <p class="launch-statement">«قريبًا… تجربة تأخذك إلى ما وراء الحرف.»</p>
+
+      <!-- مؤشر بصري متحرك يوحي بقرب الإطلاق -->
+      <div class="pulse-track" aria-hidden="true">
+        <div class="pulse-beam"></div>
+      </div>
+
+      <div class="card-actions">
+        <button type="button" class="btn-anticipate" id="anticipateBtn">
+          <span>ترقّبوا التجربة</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-replay" id="replayPulseBtn" aria-label="إعادة نبض التحول الرقمي">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>نبض التحول</span>
+        </button>
+      </div>
+
+      <div class="confirmation-banner" id="confirmationBanner" role="status" aria-live="polite">
+        <span class="brand-pulse-dot" aria-hidden="true"></span>
+        <span>تم تسجيل اهتمامك… ترقّب لحظة الانطلاق.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="minimal-footer">
+    <div class="footer-line" aria-hidden="true"></div>
+    <p class="author-name">غالية المالكي</p>
+  </footer>
+
+  <!-- ========================================================================
+       محرك العرض التفاعلي ثلاثي الأبعاد وتحول الحرف إلى جزيئات رقمية
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const canvas = document.getElementById('teaserCanvas');
+      const wrapper = document.getElementById('canvasWrapper');
+      const ctx = canvas.getContext('2d');
+      const glyphBtns = document.querySelectorAll('.glyph-btn');
+      const anticipateBtn = document.getElementById('anticipateBtn');
+      const replayPulseBtn = document.getElementById('replayPulseBtn');
+      const confirmationBanner = document.getElementById('confirmationBanner');
+
+      let currentGlyph = 'ض';
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // مصفوفة نقاط الحرف (للتحول بين الكتلة العضوية والمصفوفة الرقمية)
+      let glyphNodes = [];
+      // جزيئات محيطية وخطوط إلكترونية دقيقة
+      let ambientNodes = [];
+
+      // حالة التفاعل والنبض
+      const state = {
+        mouseX: 0,
+        mouseY: 0,
+        targetMouseX: 0,
+        targetMouseY: 0,
+        isHovering: false,
+        pulseBoost: 0,      // دفعة تحول رقمية عند الضغط
+        time: 0
+      };
+
+      function resizeCanvas() {
+        const rect = wrapper.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildGlyphNodes(currentGlyph);
+        buildAmbientNodes();
+      }
+
+      // تحليل هندسة الحرف العربي وتوليد نقاطه الرقمية
+      function buildGlyphNodes(char) {
+        glyphNodes = [];
+        const off = document.createElement('canvas');
+        const size = 300;
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+
+        octx.clearRect(0, 0, size, size);
+        octx.fillStyle = '#ffffff';
+        octx.font = '700 215px "Amiri", "Traditional Arabic", serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText(char, size / 2, size / 2 + 10);
+
+        const data = octx.getImageData(0, 0, size, size).data;
+        const step = 6;
+        const scale = Math.min(width, height) * 0.82 / size;
+        const offsetX = (width - size * scale) / 2;
+        const offsetY = (height - size * scale) / 2;
+
+        for (let y = 0; y < size; y += step) {
+          for (let x = 0; x < size; x += step) {
+            const alpha = data[(y * size + x) * 4 + 3];
+            if (alpha > 115) {
+              const homeX = offsetX + x * scale;
+              const homeY = offsetY + y * scale;
+              const angle = Math.atan2(y - size / 2, x - size / 2);
+              const distFromCenter = Math.hypot(x - size / 2, y - size / 2) / (size * 0.5);
+
+              glyphNodes.push({
+                homeX,
+                homeY,
+                scatterX: Math.cos(angle) * (24 + Math.random() * 52) * (0.4 + distFromCenter),
+                scatterY: Math.sin(angle) * (24 + Math.random() * 52) * (0.4 + distFromCenter),
+                zDepth: (Math.random() - 0.5) * 26,
+                size: Math.random() * 2.4 + 1.4,
+                phase: Math.random() * Math.PI * 2,
+                isPixel: Math.random() > 0.38
+              });
+            }
+          }
+        }
+      }
+
+      // إنشاء عقد إلكترونية وجزيئات ضوئية سابحة حول الحرف
+      function buildAmbientNodes() {
+        ambientNodes = [];
+        const count = 34;
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 + Math.random() * 0.3;
+          const radius = Math.min(width, height) * (0.26 + Math.random() * 0.22);
+          ambientNodes.push({
+            angle,
+            radius,
+            speed: (Math.random() * 0.004 + 0.0018) * (i % 2 === 0 ? 1 : -1),
+            size: Math.random() * 2.2 + 1,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function render() {
+        state.time += 0.022;
+        state.mouseX += (state.targetMouseX - state.mouseX) * 0.07;
+        state.mouseY += (state.targetMouseY - state.mouseY) * 0.07;
+        state.pulseBoost *= 0.965;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5 + state.mouseX * 16;
+        const cy = height * 0.5 + state.mouseY * 14;
+
+        // معامل التحول التلقائي الهادئ بين الحرف العضوي والوحدات الرقمية (0 إلى 1)
+        const autoWave = (Math.sin(state.time * 0.65) + 1) * 0.5;
+        const hoverFactor = state.isHovering ? 0.55 : 0;
+        const morphFactor = Math.min(1, autoWave * 0.42 + hoverFactor + state.pulseBoost);
+
+        // 1. رسم الشبكة الإلكترونية والخطوط الضوئية الدقيقة المحيطة
+        const projectedAmbient = ambientNodes.map((node) => {
+          node.angle += node.speed;
+          const x = cx + Math.cos(node.angle) * node.radius * 1.18 + state.mouseX * 22;
+          const y = cy + Math.sin(node.angle) * node.radius * 0.88 + state.mouseY * 22;
+          return { x, y, size: node.size, phase: node.phase };
+        });
+
+        ctx.lineWidth = 0.75;
+        for (let i = 0; i < projectedAmbient.length; i++) {
+          const a = projectedAmbient[i];
+          for (let j = i + 1; j < projectedAmbient.length; j++) {
+            const b = projectedAmbient[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 88) {
+              const lineAlpha = (1 - dist / 88) * (0.14 + morphFactor * 0.22);
+              ctx.strokeStyle = `rgba(183, 148, 244, ${lineAlpha})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          const nodeAlpha = 0.35 + 0.45 * ((Math.sin(state.time * 2 + a.phase) + 1) / 2);
+          ctx.fillStyle = `rgba(214, 188, 250, ${nodeAlpha})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. رسم المجسم ثلاثي الأبعاد للحرف العربي مع تلاشي مدروس أثناء التحول الرقمي
+        const glyphOpacity = Math.max(0.14, 1 - morphFactor * 0.78);
+        const fontSize = Math.min(width, height) * 0.62;
+
+        ctx.save();
+        ctx.font = `700 ${fontSize}px "Amiri", "Traditional Arabic", serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // طبقات العمق ثلاثي الأبعاد (3D Extrusion Layers)
+        const layers = 11;
+        for (let i = layers; i >= 1; i--) {
+          const depthRatio = i / layers;
+          const offsetX = -i * 1.4 - state.mouseX * i * 0.95;
+          const offsetY = i * 1.3 - state.mouseY * i * 0.95;
+          ctx.fillStyle = `rgba(115, 76, 196, ${(0.05 + (1 - depthRatio) * 0.08) * glyphOpacity})`;
+          ctx.fillText(currentGlyph, cx + offsetX, cy + offsetY);
+        }
+
+        // السطح الأمامي المضاء بإضاءة خزامية-فضية سينمائية
+        const frontGrad = ctx.createLinearGradient(
+          cx - fontSize * 0.35,
+          cy - fontSize * 0.4,
+          cx + fontSize * 0.35,
+          cy + fontSize * 0.4
+        );
+        frontGrad.addColorStop(0, `rgba(255, 255, 255, ${0.96 * glyphOpacity})`);
+        frontGrad.addColorStop(0.45, `rgba(214, 188, 250, ${0.95 * glyphOpacity})`);
+        frontGrad.addColorStop(0.85, `rgba(159, 122, 234, ${0.92 * glyphOpacity})`);
+        frontGrad.addColorStop(1, `rgba(233, 216, 253, ${0.95 * glyphOpacity})`);
+
+        ctx.shadowColor = `rgba(183, 148, 244, ${0.55 * glyphOpacity})`;
+        ctx.shadowBlur = 32;
+        ctx.fillStyle = frontGrad;
+        ctx.fillText(currentGlyph, cx, cy);
+
+        // حافة ضوئية فضية دقيقة
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.42 * glyphOpacity})`;
+        ctx.strokeText(currentGlyph, cx + 0.6, cy - 0.6);
+        ctx.restore();
+
+        // 3. رسم الوحدات الرقمية والجزيئات الضوئية المتشكلة من الحرف
+        for (let i = 0; i < glyphNodes.length; i++) {
+          const p = glyphNodes[i];
+          const wave = Math.sin(state.time * 1.8 + p.phase);
+          const px = p.homeX + p.scatterX * morphFactor + state.mouseX * (12 + p.zDepth * 0.4) + wave * 2.2;
+          const py = p.homeY + p.scatterY * morphFactor + state.mouseY * (12 + p.zDepth * 0.4) + Math.cos(state.time * 1.6 + p.phase) * 2.2;
+
+          const particleAlpha = (0.16 + morphFactor * 0.78) * (0.65 + 0.35 * wave);
+          ctx.fillStyle = p.isPixel
+            ? `rgba(214, 188, 250, ${particleAlpha})`
+            : `rgba(159, 122, 234, ${particleAlpha})`;
+
+          const s = p.size * (0.85 + morphFactor * 0.45);
+          if (p.isPixel) {
+            ctx.fillRect(px - s / 2, py - s / 2, s, s);
+          } else {
+            ctx.beginPath();
+            ctx.arc(px, py, s * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      // تفاعل المؤشر واللمس مع المسرح ثلاثي الأبعاد
+      wrapper.addEventListener('pointermove', (e) => {
+        const rect = wrapper.getBoundingClientRect();
+        state.targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        state.targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        state.isHovering = true;
+      });
+
+      wrapper.addEventListener('pointerleave', () => {
+        state.targetMouseX = 0;
+        state.targetMouseY = 0;
+        state.isHovering = false;
+      });
+
+      wrapper.addEventListener('click', () => {
+        state.pulseBoost = 0.95;
+      });
+
+      // التبديل بين الحروف العربية
+      glyphBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          glyphBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentGlyph = btn.dataset.glyph;
+          state.pulseBoost = 0.85;
+          buildGlyphNodes(currentGlyph);
+        });
+      });
+
+      // زر «ترقّبوا التجربة»
+      anticipateBtn.addEventListener('click', () => {
+        state.pulseBoost = 1.05;
+        confirmationBanner.classList.add('visible');
+      });
+
+      // زر إعادة نبض التحول الرقمي
+      replayPulseBtn.addEventListener('click', () => {
+        state.pulseBoost = 1.05;
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
